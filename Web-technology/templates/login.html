@@ -1,0 +1,31 @@
+{% extends "index.html" %}
+{% block title %}Вход{% endblock %}
+{% block content  %}
+<div style=" display:flex; align-items:center; justify-content:center; min-height:calc(90vh - 60px);">
+    <div style="background:#fff; border:1px solid #e8e7e3; border-radius:20px;
+                padding:3rem; width:100%; max-width:600px; box-shadow: 0 7px 10px rgba(0,0,0,0.3); border: 1px solid #e6cef0">
+        <h1 style="font-size:25px; font-weight:500; margin-bottom:2rem; text-align: center">Авторизация</h1>
+
+        {% for msg in get_flashed_messages() %}
+            <div class="flash">{{ msg }}</div>
+        {% endfor %}
+        <form method="POST">
+            <label style="display:block; font-size:15px; color:#111; margin-bottom:5px;">Логин - adm</label>
+            <input type="text" name="username" required
+                   style="width:100%; border:1px solid #ddd; border-radius:8px;
+                          padding:10px 14px; font-size:15px; margin-bottom:1.25rem; outline:none;">
+            <label style="display:block; font-size:15px; color:#111; margin-bottom:5px;">Пароль - 12345</label>
+            <input type="password" name="password" required
+                   style="width:100%; border:1px solid #ddd; border-radius:8px;
+                          padding:10px 14px; font-size:15px; margin-bottom:1.25rem; outline:none;">
+            <label style="display:flex; align-items:center; gap:7px; font-size:14px; color:#555;
+                          margin-bottom:1.5rem; cursor:pointer;">
+            <button type="submit"
+                    style="width:100%; background:#e6cef0; color:#111; border:none;
+                           border-radius:8px; padding:11px; font-size:15px; cursor:pointer;">
+                Войти
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

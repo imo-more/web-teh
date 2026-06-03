@@ -1,0 +1,36 @@
+{% extends "index.html" %}
+{% block title %}Список студентов{% endblock %}
+{% block content %}
+
+<div style="border:1px solid #c8a2f0; border-radius:10px; padding:10px 20px; margin-bottom:1.5rem; display:inline-block; width:100%; box-sizing:border-box; background:#f9f5ff;">
+    <h1 style="font-size:21px; font-weight:500; margin:0; text-align:center; color:#5a2d8c;">
+        Список студентов
+    </h1>
+</div>
+
+<div style="background:#fff; border:1px solid #d4b8f0; border-radius:8px; overflow:auto; margin-bottom:1.5rem; box-shadow: 0 7px 10px rgba(0,0,0,0.3); border: 1px solid #e6cef0">
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#faf5ff; border-bottom:1px solid #c8a2f0;">
+                <th style="padding:11px; text-align:left; color:#5a2d8c;">№</th>
+                <th style="padding:11px; text-align:left; color:#5a2d8c;">ФИО студента и группа</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr style="border-bottom:1px solid #e8d5f5;">
+                <td style="padding:10px 12px; color:#6b3fa0;">{{ loop.index }}</td>
+                <td style="padding:10px 12px; color:#4a2a6e;">{{ student }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="border:1px solid #c8a2f0; border-radius:12px; padding:12px 20px; background:#f9f5ff; text-align:center;">
+    <p style="margin:0; color:#6b3fa0; font-size:16px;">
+        Всего студентов: {{ students|length }}
+    </p>
+</div>
+
+{% endblock %}
